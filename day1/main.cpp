@@ -46,10 +46,19 @@ int main() {
     return a.second > b.second;
   });
 
-  int product_of_highest_3 = 1;
-  for (size_t i = 0; i < std::min(ids_with_count.size(), 3ull); i++) {
+  const auto ids_size = static_cast<int>(ids_with_count.size());
+
+  int64_t product_of_highest_3 = 1;
+  for (int i = 0; i < std::min(ids_size, 3); i++) {
     product_of_highest_3 *= ids_with_count[i].first;
   }
 
-  std::print("Part 1: Product of 3 most common ids: {}", product_of_highest_3);
+  std::println("Part 1: Product of 3 most common ids: {}", product_of_highest_3);
+
+  int64_t product_of_lowest_3 = 1;
+  for (int i = ids_size - 1; i >= 0 && i >= ids_size - 3; i--) {
+    product_of_lowest_3 *= ids_with_count[i].first;
+  }
+
+  std::println("Part 2: Product of 3 least common ids: {}", product_of_lowest_3);
 }
