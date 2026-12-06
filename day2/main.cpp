@@ -24,22 +24,56 @@ int main() {
     return 0;
   }
 
-  // Now execute the program (Aka walk to each waypoint and summing up the cost to get there).
   const auto &input_program = lines.front();
-  size_t distance = 0;
-  char current_character = 'r';
-  for (const auto next_character : input_program) {
-    const auto it = waypoint_costs.find(std::make_pair(current_character, next_character));
-    if (it == waypoint_costs.end()) {
-      std::println(std::cerr, "Failed to find waypoint costs for characters: {}-{}!", current_character, next_character);
-      continue;
+
+  {
+    // Now execute the program (Aka walk to each waypoint and summing up the cost to get there).
+
+    size_t distance = 0;
+    char last_character = 'r';
+    for (const auto next_character : input_program) {
+      const auto it = waypoint_costs.find(std::make_pair(last_character, next_character));
+      if (it == waypoint_costs.end()) {
+        std::println(std::cerr, "Failed to find waypoint costs for characters: {}-{}!", last_character, next_character);
+        continue;
+      }
+
+      distance += it->second;
+      last_character = next_character;
     }
 
-    distance += it->second;
-    current_character = next_character;
+    std::println("Part 1: Total distance traveled by robot: {}", distance);
   }
 
-  std::println("Part 1: Total distance traveled by robot: {}", distance);
+  {
+    std::map<char, size_t> character_count;
+    for (const auto &character : input_program) {
+      character_count[character]++;
+    }
+
+    size_t distance = 0;
+    char last_character = 'r';
+    for (const auto _ : input_program) {
+      char chosen_character = 'r';
+      int max_cost = std::numeric_limits<int>::min();
+      for (const auto potential_character : pattern) {
+        if (character_count[potential_character] == 0) continue;
+
+        const int cost = static_cast<int>(waypoint_costs[std::make_pair(last_character, potential_character)]);
+        if (cost > max_cost) {
+          max_cost = static_cast<int>(cost);
+          chosen_character = potential_character;
+        }
+      }
+
+      distance += max_cost;
+
+      character_count[chosen_character]--;
+      last_character = chosen_character;
+    }
+
+    std::println("Part 2: Max distance traveled by robot when rearranged: {}", distance);
+  }
 
   return 0;
 }
