@@ -12,3 +12,4 @@ set(CXX_STANDARD 23)
 
 add_subdirectory(utility)
 add_subdirectory(day1)
+add_subdirectory(day2)
