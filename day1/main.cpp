@@ -1,27 +1,12 @@
 #include <algorithm>
-#include <fstream>
 #include <print>
 #include <string>
 #include <vector>
 
-namespace {
-
-  std::vector<std::string> read_file_as_lines(const char *file_name) {
-    auto file_stream = std::fstream(file_name);
-
-    std::string line;
-    std::vector<std::string> lines;
-    while (std::getline(file_stream, line)) {
-      lines.push_back(line);
-    }
-
-    return lines;
-  }
-
-}
+#include "utility.hpp"
 
 int main() {
-  const auto lines = read_file_as_lines("input/day1/input.txt");
+  const auto lines = utility::read_file_as_lines("input/day1/input.txt");
 
   std::vector<std::pair<int, int>> ids_with_count;
 
@@ -61,4 +46,6 @@ int main() {
   }
 
   std::println("Part 2: Product of 3 least common ids: {}", product_of_lowest_3);
+
+  return 0;
 }

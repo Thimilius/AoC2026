@@ -10,4 +10,5 @@ set(CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 23)
 set(CXX_STANDARD 23)
 
+add_subdirectory(utility)
 add_subdirectory(day1)
