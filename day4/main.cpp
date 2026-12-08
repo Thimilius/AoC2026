@@ -3,6 +3,7 @@
 #include <map>
 #include <optional>
 #include <print>
+#include <sstream>
 
 int main() {
   const auto lines = utility::read_file_as_lines("input/day4/input.txt");
@@ -68,7 +69,14 @@ int main() {
     return instructions;
   };
 
-  std::println("Part 1: Minimal amount of instructions: {}", count_instructions(lines));
+  std::println("Part 1: Minimal amount of instructions for each barcode: {}", count_instructions(lines));
+
+  std::stringstream string_stream;
+  for (const auto &line : lines) {
+    string_stream << line;
+  }
+
+  std::println("Part 2: Minimal amount of instructions for single long barcode: {}", count_instructions({string_stream.str()}));
 
   return 0;
 }
