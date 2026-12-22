@@ -135,6 +135,37 @@ int main() {
 
       std::println("Part 1: Sum of three button presses: {}", sum);
     }
+
+    {
+      std::set<int> seen;
+
+      const auto evaluate_buttons = [&buttons, &seen, &press_button](this const auto &self, int depth, int incoming_value) -> void {
+        if (depth < 0) {
+          return;
+        }
+
+        for (const auto &button : buttons) {
+          int value = incoming_value;
+          press_button(button, value);
+
+          if (value < 10000 && value != incoming_value) {
+            if (!seen.contains(value)) {
+              seen.insert(value);
+              self(depth - 1, value);
+            }
+          }
+        };
+      };
+
+      evaluate_buttons(std::numeric_limits<int>::max(), 0);
+
+      int sum = 0;
+      for (const int value : seen) {
+        sum += value;
+      }
+
+      std::println("Part 2: Sum of all possible buttons: {}", sum);
+    }
   }
 
   return 0;
